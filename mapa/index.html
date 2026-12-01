@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Mapa do app Stern</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#181818;--muted:#6b6b66;--line:#e3e3dd;--bg:#f6f6f3;--card:#fff;--lime:#adce00;--lime-d:#5d6e00;--lime-s:#f0f6c8;--acc:#2f6f4f;
+--ft:"Cormorant Garamond",Georgia,serif;--fx:Poppins,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 var(--fx);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+header{display:grid;gap:8px;margin-bottom:26px}
+.eb{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime-d);font-weight:600}
+h1{font:600 clamp(34px,7vw,54px)/1 var(--ft);margin:0}
+.rule{width:52px;height:4px;border-radius:4px;background:var(--lime)}
+header p{margin:4px 0 0;color:var(--muted);max-width:60ch}
+h2{font:600 30px/1.1 var(--ft);margin:0 0 4px}
+section{margin-top:40px}
+.sub{color:var(--muted);margin:0 0 16px;max-width:62ch}
+.leg{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.open{background:var(--lime)}.acct{background:#181818}.neu{background:#fff;border:2px solid var(--lime)}
+/* árvore */
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:18px;padding-left:18px;border-left:2px solid var(--line)}
+.tree li{position:relative;margin:10px 0}
+.tree ul>li::before{content:"";position:absolute;left:-18px;top:22px;width:18px;border-top:2px solid var(--line)}
+.n{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:.15s;max-width:100%}
+.n:hover{border-color:var(--lime);transform:translateY(-1px)}
+.n:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.n .b{flex:none;width:10px;height:10px;border-radius:50%}
+.n b{font-weight:600}
+.n small{color:var(--muted);font-size:12px}
+.n.sel{border-color:var(--lime);background:var(--lime-s)}
+.n.root{background:var(--ink);color:#fff;border-color:var(--ink)}
+.n.root small{color:#c9c9c2}
+.n.tab{border-width:2px}
+.det{display:none;margin:8px 0 6px;background:var(--card);border:1.5px solid var(--lime);border-radius:14px;padding:14px 16px;max-width:620px}
+.det.on{display:block}
+.det h3{font:600 20px var(--ft);margin:0 0 6px}
+.det ul{margin:0;padding-left:18px;list-style:disc}
+.det ul li{margin:3px 0;position:static}.det ul li::before{display:none}
+.det .st{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:var(--lime-s);color:var(--lime-d);margin-bottom:8px}
+.det .qq{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:var(--acc);font-size:13px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:10px}
+/* wireframes */
+.wf-row{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}
+.wf{flex:none;width:210px;scroll-snap-align:start}
+.ph{height:400px;background:#fff;border:2px solid #181818;border-radius:28px;padding:12px 11px;display:flex;flex-direction:column;gap:8px;overflow:hidden;position:relative;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.ph.dk{background:#101010;color:#fff}
+.wf figcaption{margin-top:8px;font-weight:600;font-size:13px}
+.wf figcaption span{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.f{border-radius:7px;background:#ecece6;min-height:8px}
+.dk .f{background:#2a2a28}
+.f.l{background:var(--lime)}.f.k{background:#181818}.f.w{background:#fff;border:1px solid #ddd}
+.dk .f.w{background:#fff;border:0}
+.h{height:10px}.m{height:60px}.t{height:110px}.bt{height:26px;border-radius:99px}
+.rowf{display:flex;gap:6px}.rowf>.f{flex:1}
+.tabs{margin-top:auto;display:flex;justify-content:space-between;gap:4px;padding-top:6px;border-top:1px solid #e6e6e0}
+.tabs i{flex:1;height:18px;border-radius:5px;background:#ecece6}.tabs i.a{background:var(--lime)}
+.lbl{font:600 10px var(--fx);letter-spacing:.06em;text-transform:uppercase;color:#777}
+.dk .lbl{color:#aaa}
+.tx{font:600 15px var(--ft);line-height:1.1}
+/* benefícios e perguntas */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.card .no{font:600 34px var(--ft);color:var(--lime-d);line-height:1}
+.card h4{margin:6px 0 4px;font-size:15px}
+.card p{margin:0;color:var(--muted);font-size:13.5px}
+ol.q{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:q}
+ol.q li{counter-increment:q;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px 12px 52px;position:relative}
+ol.q li::before{content:counter(q);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-weight:600}
+.note{background:var(--lime-s);border-radius:14px;padding:12px 16px;margin-top:14px;font-size:13.5px}
+footer{margin-top:44px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff}.wrap{padding:0;max-width:none}
+  .det{display:block!important;max-width:none;break-inside:avoid;margin:6px 0}
+  .n{box-shadow:none}.hint,.noprint{display:none}
+  section{break-inside:auto}.card,ol.q li{break-inside:avoid}
+  .wf-row{flex-wrap:wrap;overflow:visible}
+  .ph{box-shadow:none}.wf{break-inside:avoid}
+  .tree li{break-inside:avoid}
+  .det{padding:8px 12px;font-size:12px;margin:4px 0}.det h3{font-size:16px;margin:0 0 2px}.det ul{columns:2;column-gap:20px}.det .st{margin-bottom:4px}
+  .tree li{margin:6px 0}.n{padding:6px 12px}
+  .ph{height:290px;padding:9px 8px;gap:6px;border-radius:22px}.wf{width:150px}.wf figcaption{font-size:11px}.wf figcaption span{font-size:10px}
+  .t{height:70px}.m{height:40px}h2{font-size:24px}section{margin-top:24px}.card{padding:10px}header{margin-bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eb">Stern Import · rascunho para aprovação</div>
+  <h1>Mapa do app Stern</h1>
+  <div class="rule"></div>
+  <p>Como o app se organiza: telas, caminhos e o que cada uma entrega ao cliente. Toque em cada caixa para abrir os detalhes. No fim, as dúvidas que precisamos decidir juntos.</p>
+  <div class="leg"><span><i class="dot open"></i>Aberto, sem login</span><span><i class="dot acct"></i>Precisa de conta (Google ou Apple)</span></div>
+</header>
+
+<section id="mapa">
+  <h2>Organograma de navegação</h2>
+  <p class="sub">Da capa até cada tela. A barra inferior do app tem cinco abas.</p>
+  <ul class="tree" id="tree"></ul>
+  <p class="hint">Toque em uma caixa para ver o que ela contém.</p>
+</section>
+
+<section>
+  <h2>Como as telas podem ficar</h2>
+  <p class="sub">Esboços simples, só para discutir a organização. O visual final vem depois.</p>
+  <div class="wf-row">
+    <figure class="wf" style="margin:0"><div class="ph dk">
+      <div class="f l" style="width:26px;height:26px;border-radius:8px;align-self:center"></div>
+      <div class="f" style="height:160px;background:linear-gradient(#3a3a36,#1a1a18)"></div>
+      <div class="tx" style="color:#fff">Veículos exclusivos<br>e blindados</div>
+      <div class="f l" style="height:3px;width:30px"></div>
+      <div class="f w bt"></div><div class="f bt" style="background:#2e2e2b;border:1px solid #555"></div>
+      <div class="lbl" style="text-align:center;margin-top:2px">ver o estoque sem entrar</div>
+    </div><figcaption>Capa<span>foto da loja, entrar com Google ou Apple</span></figcaption></figure>
+
+    <figure class="wf" style="margin:0"><div class="ph">
+      <div class="lbl">Início</div>
+      <div class="f t"></div>
+      <div class="rowf"><div class="f m"></div><div class="f m"></div></div>
+      <div class="f k bt" style="height:44px;border-radius:12px"></div>
+      <div class="f h" style="width:60%"></div>
+      <div class="tabs"><i class="a"></i><i></i><i></i><i></i><i></i></div>
+    </div><figcaption>Início<span>destaques, newsletter e vídeo</span></figcaption></figure>
+
+    <figure class="wf" style="margin:0"><div class="ph">
+      <div class="f w" style="height:26px;border-radius:99px"></div>
+      <div class="rowf"><div class="f bt l" style="height:20px"></div><div class="f bt" style="height:20px"></div><div class="f bt" style="height:20px"></div></div>
+      <div class="f t"></div><div class="f h" style="width:70%"></div><div class="f h" style="width:40%"></div>
+      <div class="f t"></div>
+      <div class="tabs"><i></i><i class="a"></i><i></i><i></i><i></i></div>
+    </div><figcaption>Estoque<span>busca, marcas, filtros, favoritar</span></figcaption></figure>
+
+    <figure class="wf" style="margin:0"><div class="ph">
+      <div class="f" style="height:150px"></div>
+      <div class="rowf"><div class="f" style="height:30px"></div><div class="f" style="height:30px"></div><div class="f" style="height:30px"></div></div>
+      <div class="tx">Nome do modelo</div>
+      <div class="f h" style="width:90%"></div><div class="f h" style="width:80%"></div><div class="f h" style="width:60%"></div>
+      <div class="f l bt" style="margin-top:auto"></div>
+    </div><figcaption>Detalhe do carro<span>fotos, ficha, história, WhatsApp</span></figcaption></figure>
+
+    <figure class="wf" style="margin:0"><div class="ph">
+      <div class="lbl">Edição de dezembro</div>
+      <div class="rowf"><div class="f bt l" style="height:20px"></div><div class="f bt" style="height:20px"></div><div class="f bt" style="height:20px"></div></div>
+      <div class="f" style="height:110px"></div><div class="f h" style="width:80%"></div>
+      <div class="rowf"><div class="f m"></div><div class="f m"></div></div>
+      <div class="f bt k" style="height:30px;margin-top:auto"></div>
+      <div class="tabs"><i></i><i></i><i class="a"></i><i></i><i></i></div>
+    </div><figcaption>Novidades<span>cartões por marca, baixar PDF</span></figcaption></figure>
+
+    <figure class="wf" style="margin:0"><div class="ph">
+      <div class="lbl">Vídeos</div>
+      <div class="f k" style="height:130px;display:grid;place-items:center"><div style="width:0;height:0;border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent"></div></div>
+      <div class="f h" style="width:80%"></div>
+      <div class="f l bt" style="background:#c4302b"></div>
+      <div class="f h" style="width:50%"></div>
+      <div class="tabs" style="margin-top:auto"><i></i><i></i><i></i><i class="a"></i><i></i></div>
+    </div><figcaption>Vídeos<span>último vídeo e botão do canal</span></figcaption></figure>
+
+    <figure class="wf" style="margin:0"><div class="ph">
+      <div class="lbl">Conta</div>
+      <div class="rowf" style="align-items:center"><div class="f l" style="flex:none;width:40px;height:40px;border-radius:50%"></div><div style="flex:1"><div class="f h" style="width:70%"></div></div></div>
+      <div class="f m" style="height:40px"></div><div class="f m" style="height:40px"></div><div class="f m" style="height:40px"></div>
+      <div class="f h" style="width:45%"></div>
+      <div class="tabs" style="margin-top:auto"><i></i><i></i><i></i><i></i><i class="a"></i></div>
+    </div><figcaption>Conta<span>favoritos, avisos, benefícios</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Benefícios exclusivos para o cliente</h2>
+  <p class="sub">Propostas para a primeira versão. Precisam do seu aval.</p>
+  <div class="grid">
+    <div class="card"><div class="no">1</div><h4>Carros antes do site</h4><p>Veículos que acabaram de chegar aparecem no app com o selo “em pré-lançamento”, só para quem tem conta.</p></div>
+    <div class="card"><div class="no">2</div><h4>Vendedor direto</h4><p>Um botão leva o cliente ao WhatsApp do seu vendedor, sem passar pela central.</p></div>
+    <div class="card"><div class="no">3</div><h4>Convites para eventos</h4><p>Lançamentos e eventos da loja chegam ao cliente com aviso no celular.</p></div>
+  </div>
+  <div class="note">Todo cliente com conta também recebe uma saudação com o próprio nome. A newsletter mensal fica aberta a todos, para atrair mais gente.</div>
+</section>
+
+<section>
+  <h2>Para decidirmos</h2>
+  <p class="sub">Pode responder pelo número, por texto ou áudio.</p>
+  <ol class="q">
+    <li>O app precisa de uma tela de <b>Início</b>, ou depois da capa já abre direto no Estoque?</li>
+    <li>O aviso “avise-me quando chegar um modelo assim” vai por <b>notificação</b>, por <b>e-mail</b>, ou pelos dois?</li>
+    <li>Quem cadastra os carros “em pré-lançamento”: a equipe de vendas por um painel, ou o app puxa de uma lista que o Natan mantém?</li>
+    <li>Cada cliente tem um <b>vendedor fixo</b>, ou o app direciona para quem estiver de plantão?</li>
+    <li>Esta organização de cinco abas (Início, Estoque, Novidades, Vídeos, Conta) faz sentido, ou você tira ou junta alguma?</li>
+  </ol>
+</section>
+
+<footer>Stern Import · Av. Brasil, 1456, São Paulo · Rascunho v0.1, 1 de dezembro de 2026</footer>
+</div>
+
+<script>
+const N=[
+ {id:"capa",n:"Capa",a:"o",root:1,s:"Primeira tela",d:["Foto da fachada da loja (a foto final será nova)","Escudo e “stern”","Botões Entrar com Google e Entrar com Apple","Link “Ver o estoque sem entrar”"],
+  c:[
+  {id:"ini",n:"Início",a:"o",tab:1,s:"Aba 1",d:["Destaques do estoque","Última edição da newsletter","Último vídeo do canal","Atalhos para as outras abas"],q:"Precisa existir, ou o Estoque abre direto?"},
+  {id:"est",n:"Estoque",a:"o",tab:1,s:"Aba 2",d:["Busca por modelo","Filtros: marca, blindado, preço","Ordenação por preço, ano ou km","Coração para favoritar (pede conta)"],
+   c:[{id:"fil",n:"Filtros e ordenação",a:"o",s:"Painel",d:["Marca, blindado e faixa de preço","Ordenar por maior ou menor preço, ano e quilometragem"]},
+      {id:"det",n:"Detalhe do carro",a:"o",s:"Tela",d:["Galeria de fotos","Ficha técnica: motor, potência, câmbio, cor, km","História do modelo (cerca de 350 caracteres)","Botão para falar no WhatsApp","“Avise-me de carros parecidos” (pede conta)"],q:"O aviso vai por notificação, e-mail ou os dois?"}]},
+  {id:"nov",n:"Novidades",a:"o",tab:1,s:"Aba 3",d:["Edição mensal com lançamentos das marcas mais luxuosas","Cartões por marca e filtro","Baixar em PDF e compartilhar com amigos","Aberta a todos, sem login"],
+   c:[{id:"ed",n:"Edição do mês",a:"o",s:"Tela",d:["Matérias aprovadas pelo Luciano","Botão compartilhar, com a marca Stern e o link do app"]}]},
+  {id:"vid",n:"Vídeos",a:"o",tab:1,s:"Aba 4",d:["Último vídeo do canal @SternImport tocando no app","Botão para abrir o canal","Convite para se inscrever"]},
+  {id:"con",n:"Conta",a:"c",tab:1,s:"Aba 5",d:["Entrar ou criar conta com Google ou Apple","Nome, e-mail e carros de interesse","Sair e excluir a conta"],
+   c:[{id:"fav",n:"Favoritos e avisos",a:"c",s:"Com conta",d:["Carros favoritados","Avisos de carros novos parecidos com os favoritos"]},
+      {id:"ben",n:"Benefícios exclusivos",a:"c",s:"Com conta",d:["Carros em pré-lançamento, antes do site","Botão direto para o vendedor do cliente","Convites para eventos e lançamentos"],q:"Estas 3 são as certas para a primeira versão?"},
+      {id:"cnt",n:"Contato",a:"o",s:"Tela",d:["WhatsApp, telefone e mapa da loja","Botão para o site (página inicial)","Instagram"]}]}
+ ]}
+];
+const tree=document.getElementById("tree");
+const cls=a=>a==="c"?"acct":"open";
+function mk(x){
+  const li=document.createElement("li");
+  const b=document.createElement("button");b.type="button";b.className="n"+(x.root?" root":"")+(x.tab?" tab":"");
+  b.innerHTML=`<span class="b ${cls(x.a)}" ${x.root?'style="background:#adce00"':''}></span><b>${x.n}</b><small>${x.s}</small>`;
+  const d=document.createElement("div");d.className="det";
+  d.innerHTML=`<span class="st">${x.a==="c"?"Precisa de conta":"Aberto"}</span><h3>${x.n}</h3><ul>${x.d.map(t=>`<li>${t}</li>`).join("")}</ul>${x.q?`<div class="qq">Para decidir: ${x.q}</div>`:""}`;
+  b.onclick=()=>{const on=!d.classList.contains("on");d.classList.toggle("on",on);b.classList.toggle("sel",on)};
+  li.append(b,d);
+  if(x.c){const u=document.createElement("ul");x.c.forEach(k=>u.append(mk(k)));li.append(u)}
+  return li}
+N.forEach(r=>tree.append(mk(r)));
+document.querySelector(".n.root").click();
+</script>
+</body>
+</html>
